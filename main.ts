@@ -97,7 +97,9 @@ await runBot({
       const held = now - h.since;
       const recent = flow(c, now, 450);
       let frac = 0;
-      if (ret <= -0.07) frac = 1;
+      // Revised: cut failed second pushes a touch sooner; pump coins rarely
+      // recover once down this far, so preserve probe capital for fresh setups.
+      if (ret <= -0.065) frac = 1;
       else if (ret >= 0.25 && !h.trimmed) frac = 0.5;
       else if (h.hiPx / h.costPx - 1 >= 0.15 && offPeak <= -0.10) frac = 1;
       else if (recent.net < -0.6 && recent.sells >= 6 && ret < 0.10) frac = 1;
